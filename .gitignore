@@ -1,0 +1,204 @@
+# ============================================
+# PYTHON
+# ============================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Virtual Environments (NEVER COMMIT THESE)
+venv/
+ENV/
+env/
+.venv/
+env.bak/
+venv.bak/
+
+# ============================================
+# NODE.JS / FRONTEND
+# ============================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+.pnpm-store/
+.npm/
+.eslintcache
+
+# Build outputs (generated files)
+dist/
+dist-ssr/
+build/
+out/
+.next/
+*.local
+
+# Frontend cache
+.cache/
+.parcel-cache/
+.vite/
+.turbo/
+.nuxt/
+.output/
+
+# ============================================
+# ENVIRONMENT & SECRETS (CRITICAL - NEVER COMMIT)
+# ============================================
+.env
+.env.local
+.env.*.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.env
+secrets.json
+credentials.json
+service-account.json
+.env.backup
+
+# ============================================
+# DATABASE FILES
+# ============================================
+# Database file is too large for GitHub (323 MB > 100 MB limit)
+# Users should download it separately or use a smaller sample
+FLOAT.db
+*.db
+*.sqlite
+*.sqlite3
+*.db-journal
+*.db-shm
+*.db-wal
+*.sqlite-journal
+*.db.backup
+*.sqlite.backup
+
+# ============================================
+# LOGS
+# ============================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ============================================
+# IDEs & EDITORS
+# ============================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+.project
+.classpath
+.settings/
+
+# ============================================
+# OPERATING SYSTEM
+# ============================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# ============================================
+# TEMPORARY FILES
+# ============================================
+*.tmp
+*.temp
+tmp/
+temp/
+*.swp
+*.swo
+~*
+
+# ============================================
+# TESTING & COVERAGE
+# ============================================
+coverage/
+.nyc_output/
+*.lcov
+.jest/
+
+# ============================================
+# ANALYSIS FILES (from data exploration)
+# ============================================
+analyze_data_patterns.py
+analyze_gemini.py
+float_analysis.py
+check_db.py
+test_azure_openai.py
+
+# ============================================
+# DOCUMENTATION DRAFTS (keep final versions only)
+# ============================================
+DEMO_QUESTIONS_FORMAT.md
+PROGRAM_FLOW_DIAGRAM.md
+PROTOTYPE_REPORT.md
+
+# ============================================
+# DEPLOYMENT
+# ============================================
+.netlify/
+.vercel/
+.serverless/
+
+# ============================================
+# LARGE DATA FILES
+# ============================================
+*.csv
+*.parquet
+*.nc
+*.hdf5
+data/raw/
+data/processed/
+
+# ============================================
+# PACKAGE ARCHIVES
+# ============================================
+*.tar.gz
+*.zip
+*.rar
+*.7z
+
+# ============================================
+# BACKUPS
+# ============================================
+*.bak
+*.backup
+backup/

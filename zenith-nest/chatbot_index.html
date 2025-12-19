@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OceanVanni - AI Ocean Data Assistant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="chatbot_style.css">
+</head>
+<body>
+    <!-- Glass Frame Borders -->
+    <div class="frame-border"></div>
+    <div class="frame-corner tl"></div>
+    <div class="frame-corner tr"></div>
+    <div class="frame-corner bl"></div>
+    <div class="frame-corner br"></div>
+
+    <!-- Overlay -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Header with branding -->
+    <div class="header">
+        <div class="left-section">
+            <button class="icon-button" id="menu-button" aria-label="Open Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="brand-text">OceanVanni</div>
+        </div>
+        <div class="right-section">
+            <button class="icon-button" id="faq-button" aria-label="FAQ">
+                <i class="fas fa-question-circle"></i>
+            </button>
+            <button class="icon-button" id="theme-toggle" aria-label="Toggle theme">
+                <i class="fas fa-moon"></i>
+            </button>
+            <button class="icon-button" id="share-button" aria-label="Share Link">
+                <i class="fas fa-share-alt"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2 class="sidebar-title">OceanVanni Menu</h2>
+            <button class="close-sidebar" id="close-sidebar" aria-label="Close Menu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="sidebar-option" id="new-chat"><i class="fas fa-plus"></i> New Chat</div>
+        <div class="sidebar-option" id="chat-history-btn"><i class="fas fa-history"></i> Chat History</div>
+        <div class="sidebar-option"><i class="fas fa-bookmark"></i> Saved Chats</div>
+        <div class="sidebar-option"><i class="fas fa-cog"></i> Settings</div>
+        <div class="sidebar-option"><i class="fas fa-download"></i> Export Data</div>
+        <div class="sidebar-option"><i class="fas fa-info-circle"></i> Help & Support</div>
+    </div>
+
+    <!-- Left Glass Icon Dock -->
+    <div class="icon-dock glass-rail">
+        <button class="dock-btn" id="dock-settings" aria-label="Settings"><i class="fas fa-gear"></i></button>
+        <button class="dock-btn" id="dock-new" aria-label="New Chat"><i class="fas fa-plus"></i></button>
+        <button class="dock-btn" id="dock-globe" aria-label="Explore Data"><i class="fas fa-earth-americas"></i></button>
+        <button class="dock-btn" id="dock-layers" aria-label="Layers"><i class="fas fa-layer-group"></i></button>
+        <button class="dock-btn" id="dock-help" aria-label="Help"><i class="fas fa-circle-question"></i></button>
+    </div>
+
+    <!-- FAQ Panel -->
+    <div class="faq-panel" id="faq-panel">
+        <div class="sidebar-header">
+            <h2 class="sidebar-title">Frequently Asked Questions</h2>
+            <button class="close-sidebar" id="close-faq" aria-label="Close FAQ">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" data-question="What is an Argo float?">An Argo float</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" data-question="How is salinity measured in the ocean?">How salinity measured</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" data-question="Show me Argo data visualization for temperature">Show me Argo data visualization</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" data-question="What is the average ocean temperature?">Average ocean temperature</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="faq-question" data-question="How do ocean currents affect climate?">Ocean currents and climate</div>
+        </div>
+
+    </div>
+
+    <!-- Loader -->
+    <div class="loading-container" id="loading-container">
+        <div class="wheel"></div>
+    </div>
+
+    <!-- Chat Container -->
+    <div class="chat-container">
+        <div class="logo-container" id="logo-container">
+            <div class="logo-circle small">
+                <svg class="ov-logo wheel" viewBox="0 0 100 100" aria-label="OceanVanni Logo" role="img">
+                    <defs>
+                        <filter id="glow">
+                            <feGaussianBlur stdDeviation="2" result="coloredBlur"/>
+                            <feMerge>
+                                <feMergeNode in="coloredBlur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                        <linearGradient id="ovGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#64ffda"/>
+                            <stop offset="100%" stop-color="#57cbff"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Glass ring -->
+                    <circle cx="50" cy="50" r="26" fill="rgba(17,34,64,0.25)" stroke="url(#ovGrad)" stroke-width="2" filter="url(#glow)"/>
+                    <!-- Spokes -->
+                    <g class="spokes" stroke="url(#ovGrad)" stroke-linecap="round" stroke-width="3.5" filter="url(#glow)">
+                        <line x1="50" y1="20" x2="50" y2="34"/>
+                        <line x1="50" y1="80" x2="50" y2="66"/>
+                        <line x1="20" y1="50" x2="34" y2="50"/>
+                        <line x1="80" y1="50" x2="66" y2="50"/>
+                        <line x1="32" y1="32" x2="41" y2="41"/>
+                        <line x1="68" y1="68" x2="59" y2="59"/>
+                        <line x1="68" y1="32" x2="59" y2="41"/>
+                        <line x1="32" y1="68" x2="41" y2="59"/>
+                    </g>
+                    <!-- Handles at ends -->
+                    <g fill="url(#ovGrad)" filter="url(#glow)">
+                        <circle cx="50" cy="16" r="3.5"/>
+                        <circle cx="50" cy="84" r="3.5"/>
+                        <circle cx="16" cy="50" r="3.5"/>
+                        <circle cx="84" cy="50" r="3.5"/>
+                        <circle cx="28" cy="28" r="3.5"/>
+                        <circle cx="72" cy="72" r="3.5"/>
+                        <circle cx="72" cy="28" r="3.5"/>
+                        <circle cx="28" cy="72" r="3.5"/>
+                    </g>
+                    <!-- Hub -->
+                    <circle cx="50" cy="50" r="6" fill="url(#ovGrad)" filter="url(#glow)"/>
+                </svg>
+            </div>
+        </div>
+
+        <div class="greeting-container" id="greeting-container">
+            <h1 class="greeting">Hey Explorer</h1>
+            <p class="sub-greeting">How can I help you today...</p>
+        </div>
+
+        <div class="chat-messages" id="chat-messages"></div>
+
+        <!-- Input Area -->
+        <div class="input-container">
+            <div class="input-box">
+                <button class="input-icon" id="mic-button" aria-label="Voice Input">
+                    <i class="fas fa-microphone"></i>
+                </button>
+                <input type="text" placeholder="Ask about ocean data..." id="message-input">
+                <button class="send-button" id="send-button" aria-label="Send Message">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="chatbot_script.js"></script>
+</body>
+</html>
